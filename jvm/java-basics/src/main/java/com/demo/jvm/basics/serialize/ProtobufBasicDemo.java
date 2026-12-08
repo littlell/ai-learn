@@ -7,7 +7,7 @@ import java.util.Arrays;
 
 /*
  * 前置生成 Java 代码（从 jvm/java-basics 目录执行）：
- *   protoc --proto_path=src/main/proto --java_out=src/main/java src/main/proto/com/demo/serialize/user_basics.proto
+ *   protoc --proto_path=src/main/proto --java_out=src/main/java src/main/proto/com/demo/serialize/user_basics.proto src/main/proto/com/demo/serialize/compatibility_v1.proto src/main/proto/com/demo/serialize/compatibility_v2.proto
  * 编译并运行（从 jvm/java-basics 目录执行）：
  *   mvn compile exec:java -Dexec.mainClass="com.demo.jvm.basics.serialize.ProtobufBasicDemo" -q
  */
@@ -54,5 +54,42 @@ public class ProtobufBasicDemo {
         System.out.println("empty active = " + emptyUser.getActive());
         System.out.println("empty tags   = " + emptyUser.getTagsList());
         System.out.println("empty bytes  = " + emptyUser.toByteArray().length + " bytes");
+
+        compatibilityDemo();
+    }
+
+    private static void compatibilityDemo() throws Exception {
+        System.out.println("\n=== V1/V2 字段兼容性 ===");
+
+        // 新版本写入 phone=4，旧版本虽然不认识 field 4，但仍能读取已知字段。
+        com.demo.jvm.basics.serialize.proto.compat.v2.User v2User =
+                com.demo.jvm.basics.serialize.proto.compat.v2.User.newBuilder()
+                        .setId(1001L)
+                        .setName("Alice")
+                        .setEmail("alice@example.com")
+                        .setPhone("13800000000")
+                        .build();
+        byte[] v2Bytes = v2User.toByteArray();
+
+        com.demo.jvm.basics.serialize.proto.compat.v1.User v1View =
+                com.demo.jvm.basics.serialize.proto.compat.v1.User.parseFrom(v2Bytes);
+        System.out.println("V2 -> V1: name = " + v1View.getName());
+        System.out.println("V2 -> V1: unknown fields = "
+                + v1View.getUnknownFields().asMap().keySet());
+
+        // Java Protobuf 运行时会保留未知字段；旧服务转发后，新服务仍能恢复 phone。
+        com.demo.jvm.basics.serialize.proto.compat.v2.User restoredV2 =
+                com.demo.jvm.basics.serialize.proto.compat.v2.User.parseFrom(v1View.toByteArray());
+        System.out.println("V1 转发后 -> V2: phone = " + restoredV2.getPhone());
+
+        // 旧版本没有 phone，新版本读取时得到 proto3 默认值：空字符串。
+        com.demo.jvm.basics.serialize.proto.compat.v1.User oldUser =
+                com.demo.jvm.basics.serialize.proto.compat.v1.User.newBuilder()
+                        .setId(1002L)
+                        .setName("Bob")
+                        .build();
+        com.demo.jvm.basics.serialize.proto.compat.v2.User v2View =
+                com.demo.jvm.basics.serialize.proto.compat.v2.User.parseFrom(oldUser.toByteArray());
+        System.out.println("V1 -> V2: phone = \"" + v2View.getPhone() + "\"");
     }
 }

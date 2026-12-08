@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package com.demo.serialize.compat.v1;
+
+option java_package = "com.demo.jvm.basics.serialize.proto.compat.v1";
+option java_multiple_files = true;
+
+// V1：线上旧版本，只认识 id、name、email。
+message User {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+}

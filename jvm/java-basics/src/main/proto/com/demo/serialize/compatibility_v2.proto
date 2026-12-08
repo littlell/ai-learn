@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package com.demo.serialize.compat.v2;
+
+option java_package = "com.demo.jvm.basics.serialize.proto.compat.v2";
+option java_multiple_files = true;
+
+// V2：新版本在末尾新增 phone = 4，没有修改已有字段编号。
+message User {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+}

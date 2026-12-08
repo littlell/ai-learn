@@ -9,3 +9,4 @@
 | 2026-11-12 | 工程实践 — 信息安全 | Vault KV 保护密钥（运维 vs Java 接入拆分） | 初识 | 跑通起 Vault/UI/curl/Java 读密钥；理解明文可见与 token TTL，Engine 粒度与生产接入（Agent/K8s）仍偏模糊；下次信息安全轮转可重复或推进 AppRole/Agent |
 | 2026-12-08 | 工程实践 — Protobuf | proto3 基础消息定义 | 理解 | 能定义基础字段、repeated 列表和嵌套 message；理解字段编号在 message 内独立且不可随意复用 |
 | 2026-12-08 | 工程实践 — Protobuf | protoc 生成 Java 类与序列化/反序列化 | 理解 | 能使用 protoc 生成 Java 类，使用 Builder 构造消息并完成 byte[] 序列化与反序列化；理解 proto3 默认值不编码的现象 |
+| 2026-12-08 | 工程实践 — Protobuf | 字段兼容性演进：未知字段与 reserved | 理解 | 能解释新增字段的前后兼容性、未知字段处理，以及删除字段后用 reserved 防止编号和名称复用 |
