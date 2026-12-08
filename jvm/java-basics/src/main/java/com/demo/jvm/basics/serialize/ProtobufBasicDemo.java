@@ -1,0 +1,58 @@
+package com.demo.jvm.basics.serialize;
+
+import com.demo.jvm.basics.serialize.proto.Address;
+import com.demo.jvm.basics.serialize.proto.User;
+
+import java.util.Arrays;
+
+/*
+ * 前置生成 Java 代码（从 jvm/java-basics 目录执行）：
+ *   protoc --proto_path=src/main/proto --java_out=src/main/java src/main/proto/com/demo/serialize/user_basics.proto
+ * 编译并运行（从 jvm/java-basics 目录执行）：
+ *   mvn compile exec:java -Dexec.mainClass="com.demo.jvm.basics.serialize.ProtobufBasicDemo" -q
+ */
+public class ProtobufBasicDemo {
+
+    public static void main(String[] args) throws Exception {
+        // 1. 使用 Builder 构造不可变对象（Protobuf 生成类没有 public 构造器和 setter）
+        Address address = Address.newBuilder()
+                .setCity("Shanghai")
+                .setStreet("Nanjing Road")
+                .build();
+
+        User user = User.newBuilder()
+                .setId(1001L)
+                .setName("Alice")
+                .setEmail("alice@example.com")
+                .setActive(true)
+                .setSex("F")
+                .addTags("vip")
+                .addTags("backend")
+                .setAddress(address)
+                .build();
+
+        // 2. 序列化为二进制字节数组
+        byte[] bytes = user.toByteArray();
+        System.out.println("=== 序列化结果 ===");
+        System.out.println("字节长度: " + bytes.length + " bytes");
+        System.out.println("字节内容: " + Arrays.toString(bytes));
+
+        // 3. 反序列化还原对象
+        User parsed = User.parseFrom(bytes);
+        System.out.println("\n=== 反序列化还原 ===");
+        System.out.println("id      = " + parsed.getId());
+        System.out.println("name    = " + parsed.getName());
+        System.out.println("tags    = " + parsed.getTagsList());
+        System.out.println("city    = " + parsed.getAddress().getCity());
+        System.out.println("equals? = " + user.equals(parsed));
+
+        // 4. 观察 proto3 未设置字段的默认值（没有 null）
+        User emptyUser = User.newBuilder().build();
+        System.out.println("\n=== 空消息默认值 ===");
+        System.out.println("empty id     = " + emptyUser.getId());
+        System.out.println("empty name   = \"" + emptyUser.getName() + "\"");
+        System.out.println("empty active = " + emptyUser.getActive());
+        System.out.println("empty tags   = " + emptyUser.getTagsList());
+        System.out.println("empty bytes  = " + emptyUser.toByteArray().length + " bytes");
+    }
+}

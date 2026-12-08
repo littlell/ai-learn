@@ -8,3 +8,4 @@
 | 2026-08-23 | CS基础-L2 — 数据库原理 | InnoDB 死锁与加锁顺序 | 理解 | 能提炼「加锁顺序一致性 ⇔ 死锁」核心结论，理解循环等待条件、wait-for graph 环检测与牺牲者回滚；能区分死锁与普通阻塞；实验环境 MySQL 8.4 + performance_schema.data_locks |
 | 2026-11-12 | 工程实践 — 信息安全 | Vault KV 保护密钥（运维 vs Java 接入拆分） | 初识 | 跑通起 Vault/UI/curl/Java 读密钥；理解明文可见与 token TTL，Engine 粒度与生产接入（Agent/K8s）仍偏模糊；下次信息安全轮转可重复或推进 AppRole/Agent |
 | 2026-12-08 | 工程实践 — Protobuf | proto3 基础消息定义 | 理解 | 能定义基础字段、repeated 列表和嵌套 message；理解字段编号在 message 内独立且不可随意复用 |
+| 2026-12-08 | 工程实践 — Protobuf | protoc 生成 Java 类与序列化/反序列化 | 理解 | 能使用 protoc 生成 Java 类，使用 Builder 构造消息并完成 byte[] 序列化与反序列化；理解 proto3 默认值不编码的现象 |
