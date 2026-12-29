@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.demo.jvm.spring.boot</groupId>
-    <artifactId>demo-spring-boot</artifactId>
+    <artifactId>spring-boot</artifactId>
     <version>0.0.1-SNAPSHOT</version>
   </parent>
 
@@ -12,7 +12,7 @@
   <artifactId>demo-spring-boot-cassandra</artifactId>
   <packaging>jar</packaging>
 
-  <name>demo-spring-boot04</name>
+  <name>demo-spring-boot-cassandra</name>
   <url>http://maven.apache.org</url>
 
   <properties>

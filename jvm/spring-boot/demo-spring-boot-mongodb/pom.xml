@@ -4,13 +4,13 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.demo.jvm.spring.boot</groupId>
-    <artifactId>demo-spring-boot</artifactId>
+    <artifactId>spring-boot</artifactId>
     <version>0.0.1-SNAPSHOT</version>
   </parent>
   <groupId>com.demo.jvm.spring.boot</groupId>
   <artifactId>demo-spring-boot-mongodb</artifactId>
   <packaging>jar</packaging>
-  <name>demo-spring-boot05</name>
+  <name>demo-spring-boot-mongodb</name>
   <url>http://maven.apache.org</url>
   <dependencies>
     <dependency>
