@@ -22,7 +22,8 @@
     <dependency>
       <groupId>com.google.protobuf</groupId>
       <artifactId>protobuf-java</artifactId>
-      <version>3.12.4</version>
+      <!-- 与本机 protoc 主版本对齐：brew 的 libprotoc 37.x ↔ 4.37.x -->
+      <version>4.37.1</version>
     </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
@@ -146,14 +147,6 @@
   </dependencies>
 
   <build>
-    <!-- 为 protobuf-maven-plugin 解析 ${os.detected.classifier} -->
-    <extensions>
-      <extension>
-        <groupId>kr.motd.maven</groupId>
-        <artifactId>os-maven-plugin</artifactId>
-        <version>1.7.1</version>
-      </extension>
-    </extensions>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -164,13 +157,13 @@
           <encoding>UTF-8</encoding>
         </configuration>
       </plugin>
-      <!-- 从 src/main/proto 生成 Java 到 target/generated-sources，修复 ProtobufBasicDemo 缺生成物 -->
+      <!-- 使用本机 protoc（brew install protobuf / apt），避免私服缺 osx-aarch_64 等平台包 -->
       <plugin>
         <groupId>org.xolstice.maven.plugins</groupId>
         <artifactId>protobuf-maven-plugin</artifactId>
         <version>0.6.1</version>
         <configuration>
-          <protocArtifact>com.google.protobuf:protoc:3.12.4:exe:${os.detected.classifier}</protocArtifact>
+          <protocExecutable>protoc</protocExecutable>
           <protoSourceRoot>${project.basedir}/src/main/proto</protoSourceRoot>
         </configuration>
         <executions>

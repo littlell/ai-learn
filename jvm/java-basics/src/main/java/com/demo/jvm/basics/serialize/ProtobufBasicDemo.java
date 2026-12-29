@@ -6,9 +6,12 @@ import com.demo.jvm.basics.serialize.proto.User;
 import java.util.Arrays;
 
 /*
- * proto → Java 由 pom 中 protobuf-maven-plugin 在 mvn compile 时生成到
+ * 前置：本机安装 protoc，PATH 可找到；版本需与 protobuf-java 对齐（当前 4.37.1 ↔ libprotoc 37.x）
+ *   macOS: brew install protobuf && protoc --version   # 期望 libprotoc 37.x
+ *   Linux: 若仍是 3.12.x，建议升到 37.x，或至少保证 protoc ≤ 运行时（旧 protoc + 新 runtime 通常可编译）
+ *
+ * proto → Java 由 pom 中 protobuf-maven-plugin（protocExecutable=protoc）在 mvn compile 时生成到
  *   target/generated-sources/protobuf/java
- *（也可手动：protoc --proto_path=src/main/proto --java_out=target/generated-sources/protobuf/java src/main/proto/com/demo/serialize/*.proto）
  *
  * 编译并运行（从 jvm/java-basics 目录执行）：
  *   mvn -q compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.demo.jvm.basics.serialize.ProtobufBasicDemo
