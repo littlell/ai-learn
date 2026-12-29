@@ -6,10 +6,12 @@ import com.demo.jvm.basics.serialize.proto.User;
 import java.util.Arrays;
 
 /*
- * 前置生成 Java 代码（从 jvm/java-basics 目录执行）：
- *   protoc --proto_path=src/main/proto --java_out=src/main/java src/main/proto/com/demo/serialize/user_basics.proto src/main/proto/com/demo/serialize/compatibility_v1.proto src/main/proto/com/demo/serialize/compatibility_v2.proto
+ * proto → Java 由 pom 中 protobuf-maven-plugin 在 mvn compile 时生成到
+ *   target/generated-sources/protobuf/java
+ *（也可手动：protoc --proto_path=src/main/proto --java_out=target/generated-sources/protobuf/java src/main/proto/com/demo/serialize/*.proto）
+ *
  * 编译并运行（从 jvm/java-basics 目录执行）：
- *   mvn compile exec:java -Dexec.mainClass="com.demo.jvm.basics.serialize.ProtobufBasicDemo" -q
+ *   mvn -q compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.demo.jvm.basics.serialize.ProtobufBasicDemo
  */
 public class ProtobufBasicDemo {
 
