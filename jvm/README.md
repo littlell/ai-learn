@@ -47,7 +47,7 @@ jvm 下仅保留 **java-basics**（java-basics）一个模块（按类型分包�
 
 - 当前：**23 个子模块**（demo-spring-core01 ～ demo-spring-core23），每个模块只有 2～7 个 Java 类，且多为「跟某一步/某章节」的一小段示例。
 - 问题：和「Java 基本概念」合并前类似——**同一主题（Spring Core 学习）被拆成很多小 Maven 工程**，根目录模块过多。
-- 建议：合并为**一个**模块 **demo-spring-core**，用**包**区分步骤，例如 `com.demo.jvm.spring.core.core01`、`core02`、…、`core23`，每个包内保留原有类与 `applicationContext.xml`（或统一放到 resources 下按编号）。这样 jvm 下 spring-core 只占一个目录，结构更清晰。
+- 建议：合并为**一个**模块 **spring-core**，用**包**区分步骤，例如 `com.demo.jvm.spring.core.core01`、`core02`、…、`core23`，每个包内保留原有类与 `applicationContext.xml`（或统一放到 resources 下按编号）。这样 jvm 下 spring-core 只占一个目录，结构更清晰。
 
 ### 3. jvm/spring-boot — 无类似问题
 

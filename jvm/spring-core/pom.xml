@@ -12,7 +12,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.demo.jvm.spring.core</groupId>
-  <artifactId>demo-spring-core</artifactId>
+  <artifactId>spring-core</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
   <description>Spring Core 学习示例（原 core01～core23 合并为单模块，按包 core01、core02… 区分）</description>
