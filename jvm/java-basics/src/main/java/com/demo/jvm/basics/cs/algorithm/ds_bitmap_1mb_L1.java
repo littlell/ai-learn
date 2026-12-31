@@ -61,8 +61,8 @@ public class ds_bitmap_1mb_L1 {
                 long word = bits[wi];
                 while (word != 0) {
                     int bit = Long.numberOfTrailingZeros(word);
-                    int abs = lo + wi * 64 + bit;
-                    if (abs < hi) out[p++] = abs; // 最后一趟窗口可能短于 BITS_PER_PASS
+                    int abs = lo + wi * 64 + bit; // 相对位移 + 窗口起点 → 真值；置位已保证 abs < hi
+                    out[p++] = abs;
                     word &= word - 1;
                 }
             }
