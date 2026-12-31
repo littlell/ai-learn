@@ -16,3 +16,4 @@
 | 2026-12-22 | 工程实践 — 信息安全 | JAR 包签名与完整性校验（jarsigner + JarFile） | 理解 | 亲手完成 keytool/jar/jarsigner 加签与篡改验签；区分证书签名算法与 jarsigner 默认 SHA-384 摘要算法，理解 MANIFEST.MF 多文件分节与 .SF/.EC 三层校验链 |
 | 2026-12-29 | CS基础-L1 — 数据结构与算法 | 位图排序（编程珠玑 Ch1 习题3 / ds_bitmap_sort_L1） | 初识 | 跑通并过代码（置位/扫位/bin 输入）；原理仍偏模糊；顺带修复 protobuf-maven-plugin 使模块可编译 |
 | 2026-12-30 | CS基础-L1 — 数据结构与算法 | 位图排序（精简版 ds_bitmap_sort_L1） | 理解 | 能解释置位/扫位、`(n+63)/64` 向上取整、`word&=word-1` 清最低置位；demo 压至约 80 行；由初识经追问上调 |
+| 2026-12-31 | CS基础-L1 — 数据结构与算法 | 互异随机序列 / 部分 Fisher-Yates（ds_random_k_L1） | 理解 | 能解释有序输入歪曲 Arrays.sort 计时、部分 Fisher-Yates 只洗前 k 位、j==i 为合法均匀抽样；能说明有序时 sort 变快的原因 |
